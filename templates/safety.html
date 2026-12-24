@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Immediate Help</h1>
+<p>Feeling very heavy? Tell a trusted person right now.</p>
+<p><b>Tele-MANAS:</b> 14416 (free, 24 hours)</p>
+<p><b>Emergency:</b> 112</p>
+<p>Go to the nearest hospital or counsellor. Do not stay alone.</p>
+<h2>What Sahaara is, and is not</h2>
+<p>Sahaara is a first companion that extends the counsellor's reach.</p>
+<p>Sahaara does not diagnose, does not treat, and does not replace a counsellor.</p>
+{% else %}
+<h1>Turant madad</h1>
+<p>Man bahut bhari hai? Abhi kisi bharose wale insaan ko batao.</p>
+<p><b>Tele-MANAS:</b> 14416 (muft, 24 ghante)</p>
+<p><b>Emergency:</b> 112</p>
+<p>Paas ke hospital ya counsellor ke paas jao. Akele mat raho.</p>
+<h2>Sahaara kya hai, kya nahi</h2>
+<p>Sahaara pehla saathi hai jo counsellor ki pahunch badhata hai.</p>
+<p>Sahaara bimari ka faisla nahi karta, ilaaj nahi karta, counsellor ki jagah nahi leta.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Small Exercises</h1>
+<p><b>Worry time:</b> fix 15 minutes daily for worries, rest of the day postpone them.</p>
+<p><b>One small step:</b> break a big task into a 5-minute step.</p>
+<p><b>Kind words:</b> talk to yourself like a good friend.</p>
+{% else %}
+<h1>Chhoti kasrat</h1>
+<p><b>Fikr ka samay:</b> roz 15 minute fikr ke liye tay karo, baaki samay taal do.</p>
+<p><b>Ek chhota kadam:</b> bade kaam ko 5 minute ke kadam me todo.</p>
+<p><b>Naram shabd:</b> khud se achhe dost ki tarah baat karo.</p>
+{% endif %}
+{% endblock %}

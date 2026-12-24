@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}<h1>Mood History</h1>{% else %}<h1>Mood ki history</h1>{% endif %}
+{% for row in rows %}
+<p>{{ row[3] }} — {{ row[1] }} felt {{ row[2] }}</p>
+{% endfor %}
+{% endblock %}

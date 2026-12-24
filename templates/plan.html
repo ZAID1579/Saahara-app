@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}<h1>Today's Small Plan</h1>{% else %}<h1>Aaj ka chhota plan</h1>{% endif %}
+<p>{{ message }}</p>
+{% for step in steps %}
+<p>{{ step }}</p>
+{% endfor %}
+{% endblock %}

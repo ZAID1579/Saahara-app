@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Peace Through Faith</h1>
+{% else %}
+<h1>Aastha se sukoon</h1>
+{% endif %}
+<h1>Aastha se sukoon</h1>
+<p>Ye hissa sirf tumhari marzi se chalega. Pehle apna dharm chuno.</p>
+<form method="POST" action="/faith">
+<p>Tumhara dharm:<br>
+<select name="religion">
+<option value="Islam">Islam</option>
+<option value="Hindu">Hindu</option>
+<option value="Christian">Christian</option>
+<option value="Sikh">Sikh</option>
+<option value="Buddhist">Buddhist</option>
+<option value="Jain">Jain</option>
+</select></p>
+<p>Aaj man kaisa hai?<br>
+<input type="text" name="feeling" placeholder="jaise: udaas hu, exam ka dar hai"></p>
+<button type="submit">Sukoon wali line do</button>
+</form>
+{% if reply %}
+<p>{{ reply }}</p>
+{% endif %}
+<p>Man bahut bhari ho to Tele-MANAS 14416, khatra lage to 112.</p>
+{% endblock %}

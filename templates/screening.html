@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Mental Health Screening</h1>
+<p>In the last 2 weeks, how often did these happen? 0 = not at all, 1 = some days, 2 = more than half the days, 3 = almost every day.</p>
+{% else %}
+<h1>Man ki jaanch</h1>
+<p>Pichhle 2 hafte me ye baatein kitni baar hui? 0 = bilkul nahi, 1 = kuch din, 2 = aadhe se zyada din, 3 = lagbhag roz.</p>
+{% endif %}
+<form method="POST" action="/screening">
+{% if session.get("lang") == "en" %}
+<h2>Depression Screening (PHQ-9)</h2>
+{% else %}
+<h2>Udaasi ki jaanch (PHQ-9)</h2>
+{% endif %}
+{% for question in questions %}
+<p>{{ question }}<br>
+<select name="q{{ loop.index }}">
+<option value="0">0</option><option value="1">1</option>
+<option value="2">2</option><option value="3">3</option>
+</select></p>
+{% endfor %}
+{% if session.get("lang") == "en" %}
+<h2>Anxiety Screening (GAD-7)</h2>
+{% else %}
+<h2>Ghabrahat ki jaanch (GAD-7)</h2>
+{% endif %}
+{% for question in gad %}
+<p>{{ question }}<br>
+<select name="g{{ loop.index }}">
+<option value="0">0</option><option value="1">1</option>
+<option value="2">2</option><option value="3">3</option>
+</select></p>
+{% endfor %}
+{% if session.get("lang") == "en" %}
+<h2>Wellbeing Screening (WHO-5)</h2>
+<p>Here 0 = never, 5 = all the time. Higher score means better.</p>
+{% else %}
+<h2>Khushi ki jaanch (WHO-5)</h2>
+<p>Yahan 0 = kabhi nahi, 5 = har samay. Zyada score matlab behtar.</p>
+{% endif %}
+{% for question in who %}
+<p>{{ question }}<br>
+<select name="w{{ loop.index }}">
+<option value="0">0</option><option value="1">1</option>
+<option value="2">2</option><option value="3">3</option>
+<option value="4">4</option><option value="5">5</option>
+</select></p>
+{% endfor %}
+{% if session.get("lang") == "en" %}
+<button type="submit">See Score</button>
+{% else %}
+<button type="submit">Score dekho</button>
+{% endif %}
+</form>
+{% if score is not none %}
+<p><b>PHQ-9 score:</b> {{ score }} / 27 — {{ band }}</p>
+<p><b>GAD-7 score:</b> {{ gad_score }} / 21</p>
+<p><b>WHO-5 score:</b> {{ who_score }} / 25</p>
+{% if session.get("lang") == "en" %}
+<p>This is only screening, not a diagnosis. If your mind feels very heavy, call Tele-MANAS 14416, or 112 in danger.</p>
+{% else %}
+<p>Ye sirf jaanch hai, bimari ka faisla nahi. Man bahut bhari ho to Tele-MANAS 14416 par baat karo, khatra lage to 112.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Sleep and Mood</h1>
+<form method="POST" action="/sleep">
+<p>Hours slept last night:<br><input type="number" step="0.5" name="hours"></p>
+<button type="submit">Save</button>
+</form>
+{% else %}
+<h1>Neend aur mood</h1>
+<form method="POST" action="/sleep">
+<p>Kal raat kitne ghante soye?<br><input type="number" step="0.5" name="hours"></p>
+<button type="submit">Save karo</button>
+</form>
+{% endif %}
+{% for row in rows %}
+<p>{{ row[2] }} — {{ row[1] }} hours</p>
+{% endfor %}
+{% endblock %}

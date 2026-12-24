@@ -1,0 +1,79 @@
+<html>
+<head>
+<title>Sahaara</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; background-color: grey; }
+h1 { color: yellow; }
+a { color: blue; font-weight: bold; margin: 10px; }
+input, select, button { padding: 8px; margin: 6px; font-size: 14px; }
+nav a { display: inline-block; margin: 4px 6px; }
+textarea, input, select, button { max-width: 100%; font-size: 16px; }
+textarea { width: 100%; box-sizing: border-box; }
+nav { background: white; padding: 14px; border-radius: 16px; max-width: 1000px; margin: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+nav a { color: #1d4ed8; text-decoration: none; font-size: 15px; }
+nav a:hover { text-decoration: underline; }
+.cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 1000px; margin: 20px auto; }
+.card { background: white; width: 280px; padding: 22px; border-radius: 18px; box-shadow: 0 6px 18px rgba(0,0,0,0.10); }
+.card h3 { color: #1d4ed8; margin-top: 0; }
+.footer { color: #6b7280; font-size: 14px; margin: 30px; }
+.hero { border: 6px solid transparent; background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #2563eb, #f59e0b, #10b981) border-box; }
+.card { border: 6px solid transparent; background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #60a5fa, #fbbf24) border-box; }
+nav { border: 6px solid transparent; background: linear-gradient(white, white) padding-box, linear-gradient(90deg, #2563eb, #10b981, #f59e0b) border-box; }
+.main-btn { box-shadow: 0 6px 16px rgba(37,99,235,0.35); }
+nav a { position: relative; padding-bottom: 4px; transition: color 0.3s; }
+nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 3px; background: linear-gradient(90deg, #2563eb, #f59e0b); border-radius: 3px; transition: width 0.3s; }
+nav a:hover { color: #f59e0b; text-decoration: none; }
+nav a:hover::after { width: 100%; }
+body { background: radial-gradient(circle at 10% 20%, rgba(37,99,235,0.35), transparent 25%), radial-gradient(circle at 90% 30%, rgba(245,158,11,0.35), transparent 25%), radial-gradient(circle at 15% 85%, rgba(16,185,129,0.30), transparent 25%), radial-gradient(circle at 85% 90%, rgba(236,72,153,0.25), transparent 25%), linear-gradient(135deg, #dbeafe, #fef3c7); background-attachment: fixed; }
+nav, .hero, .cards { max-width: 1250px; }
+@media (max-width: 700px) {
+  body { padding: 10px; }
+  nav { max-width: 100%; padding: 10px; }
+  nav a { font-size: 14px; margin: 3px 4px; }
+  .hero { max-width: 100%; margin: 18px auto; padding: 28px 16px; }
+  .big { font-size: 42px; }
+  .tag { font-size: 18px; }
+  .cards { flex-direction: column; align-items: center; }
+  .card { width: 92%; }
+  .main-btn { width: 92%; margin: 6px auto; display: block; }
+  textarea, input, select { width: 92%; }
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="/welcome">Home</a>
+<a href="/about">About</a>
+<a href="/checkin">Checkin</a>
+<a href="/history">History</a>
+<a href="/chat">Chat</a>
+<a href="/cbt">CBT</a>
+<a href="/grounding">Grounding</a>
+<a href="/journal">Diary</a>
+{% if session.get("lang") == "en" %}
+<a href="/dashboard">My Mood</a>
+<a href="/plan">Today's Plan</a>
+<a href="/screening">Screening</a>
+<a href="/report">Report</a>
+<a href="/culture">Our Life</a>
+<a href="/faith">Faith</a>
+<a href="/safety">Help</a>
+<a href="/sleep">Sleep</a>
+<a href="/exercises">Exercises</a>
+
+{% else %}
+<a href="/dashboard">Mera haal</a>
+<a href="/plan">Aaj ka plan</a>
+<a href="/screening">Jaanch</a>
+<a href="/report">Report</a>
+<a href="/culture">Hamari baatein</a>
+<a href="/faith">Aastha</a>
+<a href="/safety">Madad</a>
+<a href="/sleep">Neend</a>
+<a href="/exercises">Kasrat</a>
+{% endif %}
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>

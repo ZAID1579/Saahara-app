@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}<h1>My Mood</h1>{% else %}<h1>Mera haal</h1>{% endif %}
+{% for mood, count in counts.items() %}
+<p>{{ mood }}: {{ count }}</p>
+<div style="background: blue; height: 18px; width: {{ count * 40 }}px;"></div>
+{% endfor %}
+{% endblock %}

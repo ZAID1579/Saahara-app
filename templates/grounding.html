@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Calm Your Mind</h1>
+<p>See 5 things, touch 4, hear 3, smell 2, taste 1.</p>
+<h2>Breathing exercise</h2>
+<p id="breath">Press the button</p>
+<button onclick="startBreathing()">Start breathing</button>
+{% else %}
+<h1>Man ko shaant karo</h1>
+<p>5 cheezein dekho, 4 chhuo, 3 suno, 2 soongho, 1 chakho.</p>
+<h2>Saans ki kasrat</h2>
+<p id="breath">Button dabao</p>
+<button onclick="startBreathing()">Saans shuru karo</button>
+{% endif %}
+<script>
+function startBreathing() {
+  var box = document.getElementById("breath");
+  function cycle() {
+    box.innerText = "Saans andar lo... 4 / Breathe in... 4";
+    setTimeout(function() { box.innerText = "Saans roko... 4 / Hold... 4"; }, 4000);
+    setTimeout(function() { box.innerText = "Saans bahar chhodo... 6 / Breathe out... 6"; }, 8000);
+  }
+  cycle();
+  setInterval(cycle, 14000);
+}
+</script>
+{% endblock %}

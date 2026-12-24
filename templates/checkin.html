@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>How are you today?</h1>
+<form method="POST" action="/checkin">
+<p>Your name:<br><input type="text" name="name"></p>
+<p>Your mood:<br>
+<select name="mood">
+<option>Happy</option><option>Calm</option><option>Sad</option><option>Anxious</option>
+</select></p>
+<button type="submit">Save</button>
+</form>
+{% if name %}<p>Hello {{ name }}, you feel {{ mood }} today. Sahaara is with you.</p>{% endif %}
+{% else %}
+<h1>Aaj tum kaise ho?</h1>
+<form method="POST" action="/checkin">
+<p>Tumhara naam:<br><input type="text" name="name"></p>
+<p>Tumhara mood:<br>
+<select name="mood">
+<option>Happy</option><option>Calm</option><option>Sad</option><option>Anxious</option>
+</select></p>
+<button type="submit">Save karo</button>
+</form>
+{% if name %}<p>Hello {{ name }}, aaj tum {{ mood }} mehsoos kar rahe ho. Sahaara tumhare saath hai.</p>{% endif %}
+{% endif %}
+{% endblock %}

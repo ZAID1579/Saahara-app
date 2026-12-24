@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Welcome to Sahaara</h1>
+<p>Your AI Mental Wellness Companion</p>
+<p>A safe place to talk, write and feel calmer.</p>
+{% else %}
+<h1>Sahaara me swagat hai</h1>
+<p>Tumhara AI man ka saathi</p>
+<p>Baat karne, likhne aur man shaant karne ki surakshit jagah.</p>
+{% endif %}
+<div class="cards">
+{% if session.get("lang") == "en" %}
+<div class="card"><h3>Talk Anytime</h3><p>Crisis-first chat that never stays silent.</p></div>
+<div class="card"><h3>Diary Emotions</h3><p>Write freely, Sahaara understands your mood.</p></div>
+<div class="card"><h3>Screening</h3><p>PHQ-9, GAD-7 and WHO-5 checks, not diagnosis.</p></div>
+{% else %}
+<div class="card"><h3>Kabhi bhi baat</h3><p>Crisis pehle, phir jawab — app kabhi chup nahi rehta.</p></div>
+<div class="card"><h3>Diary ka man</h3><p>Khul kar likho, Sahaara tumhara mood samjhega.</p></div>
+<div class="card"><h3>Jaanch</h3><p>PHQ-9, GAD-7 aur WHO-5 jaanch, bimari ka faisla nahi.</p></div>
+{% endif %}
+</div>
+<p class="footer">Sahaara — AI Mental Wellness Companion for Indian Students</p>
+{% endblock %}

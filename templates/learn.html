@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Understanding Your Mind</h1>
+<p><b>Anxiety:</b> the mind's alarm. It protects, but sometimes rings too much.</p>
+<p><b>Sleep:</b> less sleep makes mood heavier the next day.</p>
+<p><b>Talking:</b> sharing pain with a trusted person lightens it.</p>
+{% else %}
+<h1>Man ko samjho</h1>
+<p><b>Ghabrahat:</b> man ka alarm hai. Bachata hai, par kabhi zyada bajta hai.</p>
+<p><b>Neend:</b> kam neend agle din man bhari karti hai.</p>
+<p><b>Baat karna:</b> bharose wale se dukh baantne se halka hota hai.</p>
+{% endif %}
+{% endblock %}

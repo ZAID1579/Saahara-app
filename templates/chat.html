@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Talk to Sahaara</h1>
+<p>If you feel unsafe, call Tele-MANAS 14416 or emergency 112.</p>
+{% else %}
+<h1>Sahaara se baat karo</h1>
+<p>Man bahut bhari ho to Tele-MANAS 14416, khatra lage to 112.</p>
+{% endif %}
+{% for row in rows %}
+<p><b>{{ row[1] }}:</b> {{ row[2] }}</p>
+{% endfor %}
+<form method="POST" action="/chat">
+<input type="text" name="message" placeholder="...">
+<button type="submit">Send</button>
+</form>
+{% if session.get("lang") == "en" %}
+<p><a href="/clear-chat">Clear chat</a></p>
+<p>Your diary and chat stay on this computer.</p>
+{% else %}
+<p><a href="/clear-chat">Chat saaf karo</a></p>
+<p>Tumhari diary aur chat isi computer par rehti hai.</p>
+{% endif %}
+{% endblock %}

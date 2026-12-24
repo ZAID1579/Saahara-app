@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>About Sahaara</h1>
+<p>Sahaara is an AI mental wellness companion for Indian students.</p>
+<p>It helps you talk, write and feel calmer. It does not diagnose or treat.</p>
+{% else %}
+<h1>Sahaara ke baare me</h1>
+<p>Sahaara Indian students ke liye AI man ka saathi hai.</p>
+<p>Ye baat karne, likhne aur man shaant karne me madad karta hai. Ye bimari ka faisla ya ilaaj nahi karta.</p>
+{% endif %}
+{% endblock %}

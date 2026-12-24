@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Family Circle</h1>
+<p>Only a signal goes to family. Your diary never goes.</p>
+<p><a href="/family/ok"><button>I am okay today</button></a></p>
+<p><a href="/family/talk"><button>I want to talk</button></a></p>
+{% else %}
+<h1>Ghar wale</h1>
+<p>Ghar walo ko sirf ishara jayega. Diary kabhi nahi jayegi.</p>
+<p><a href="/family/ok"><button>Aaj theek hu</button></a></p>
+<p><a href="/family/talk"><button>Baat karni hai</button></a></p>
+{% endif %}
+{% if signal %}<p>{{ signal }}</p>{% endif %}
+{% endblock %}

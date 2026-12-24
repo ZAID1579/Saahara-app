@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>My Report</h1>
+<p>Most common diary emotion: {{ top_emotion }}</p>
+<p>Total diary entries: {{ total_journal }}</p>
+<p>Total check-ins: {{ total_checkin }}</p>
+<p>Share with a counsellor only if you wish.</p>
+{% else %}
+<h1>Meri report</h1>
+<p>Diary me sabse zyada man: {{ top_emotion }}</p>
+<p>Kul diary: {{ total_journal }}</p>
+<p>Kul checkin: {{ total_checkin }}</p>
+<p>Counsellor ko sirf apni marzi se dikhao.</p>
+{% if session.get("lang") == "en" %}
+{% if top_emotion == "udaas" %}<p>Your diary has felt heavy lately. Would you like to talk to a counsellor?</p>{% endif %}
+{% else %}
+{% if top_emotion == "udaas" %}<p>Kuch din se diary bhari lag rahi hai. Counsellor se baat karoge?</p>{% endif %}
+{% endif %}
+{% endif %}
+{% if session.get("lang") == "en" %}
+<button onclick="window.print()">Save Report as PDF</button>
+{% else %}
+<button onclick="window.print()">Report PDF banao</button>
+{% endif %}
+{% endblock %}

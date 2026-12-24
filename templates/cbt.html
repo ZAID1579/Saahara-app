@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Change the Thought (CBT)</h1>
+<form method="POST" action="/cbt">
+<p>What happened?<br><textarea name="situation"></textarea></p>
+<p>What thought came?<br><textarea name="thought"></textarea></p>
+<p>Proof for it?<br><textarea name="evidence_for"></textarea></p>
+<p>Proof against it?<br><textarea name="evidence_against"></textarea></p>
+<p>A balanced thought:<br><textarea name="balanced"></textarea></p>
+<button type="submit">Save</button>
+</form>
+{% else %}
+<h1>Soch badlo (CBT)</h1>
+<form method="POST" action="/cbt">
+<p>Kya hua?<br><textarea name="situation"></textarea></p>
+<p>Kya soch aayi?<br><textarea name="thought"></textarea></p>
+<p>Iske haq me saboot?<br><textarea name="evidence_for"></textarea></p>
+<p>Iske khilaf saboot?<br><textarea name="evidence_against"></textarea></p>
+<p>Santulan wali soch:<br><textarea name="balanced"></textarea></p>
+<button type="submit">Save karo</button>
+</form>
+{% endif %}
+{% if balanced %}<p>{{ balanced }}</p>{% endif %}
+{% endblock %}
