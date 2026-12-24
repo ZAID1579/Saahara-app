@@ -49,7 +49,7 @@ def choose_language():
 @app.route("/language/<lang>")
 def language(lang):
     session["lang"] = lang
-    return redirect("/welcome")
+    return redirect("/login")
 
 
 @app.route("/welcome")
