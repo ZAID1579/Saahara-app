@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahaara Login</title>
+<style>
+body { font-family: Arial; text-align: center; background: linear-gradient(135deg,#dbeafe,#fef3c7); min-height:100vh; margin:0; padding-top:100px; }
+.big { color:#1d4ed8; font-size:56px; margin:0; }
+input { padding:12px; width:260px; margin:8px; border-radius:12px; border:1px solid #ccc; font-size:16px; }
+button { background:#2563eb; color:white; border:none; padding:14px 36px; border-radius:999px; font-size:18px; cursor:pointer; }
+</style></head><body>
+<h1 class="big">Sahaara</h1>
+<p>{% if session.get("lang") == "en" %}Login or make account{% else %}Login karo ya account banao{% endif %}</p>
+{% if message %}<p><b>{{ message }}</b></p>{% endif %}
+<form method="POST" action="/login">
+<input name="username" placeholder="Username" required><br>
+<input name="password" type="password" placeholder="Password" required><br>
+<button name="action" value="login">Login</button>
+<button name="action" value="register">{% if session.get("lang") == "en" %}Register{% else %}Account banao{% endif %}</button>
+</form>
+</body></html>

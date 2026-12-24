@@ -10,7 +10,9 @@ from database import (
     get_journal,
     clear_messages,
     save_sleep,
-    get_sleep
+    get_sleep,
+    create_user,
+    check_user,
 )
 
 from chatbot import get_reply, faith_reply
@@ -228,5 +230,24 @@ def sleep():
     if request.method == "POST":
         save_sleep(request.form.get("hours", "0"))
     return render_template("sleep.html", rows=get_sleep())
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form.get("username", "")
+        password = request.form.get("password", "")
+        if request.form.get("action") == "register":
+            if create_user(username, password):
+                session["user_id"] = check_user(username, password)
+                session["username"] = username
+                return redirect("/welcome")
+            return render_template("login.html", message="Ye naam pehle se hai / Name already taken")
+        user_id = check_user(username, password)
+        if user_id:
+            session["user_id"] = user_id
+            session["username"] = username
+            return redirect("/welcome")
+        return render_template("login.html", message="Naam ya password galat / Wrong name or password")
+    return render_template("login.html", message="")
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)

@@ -114,6 +114,24 @@ def get_sleep():
     rows = cursor.fetchall()
     connection.close()
     return rows
+def create_user(username, password):
+    connection = sqlite3.connect("sahaara.db")
+    connection.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, password TEXT)")
+    try:
+        connection.execute("INSERT INTO users (username, password) VALUES (?, ?)", (username, password))
+        connection.commit()
+        result = True
+    except sqlite3.IntegrityError:
+        result = False
+    connection.close()
+    return result
+
+def check_user(username, password):
+    connection = sqlite3.connect("sahaara.db")
+    connection.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, password TEXT)")
+    row = connection.execute("SELECT id FROM users WHERE username = ? AND password = ?", (username, password)).fetchone()
+    connection.close()
+    return row[0] if row else None
 if __name__ == "__main__":
     init_db()
     print("Database ready: sahaara.db")
