@@ -2,8 +2,16 @@
 {% block content %}
 {% if session.get("lang") == "en" %}
 <h1>My Diary</h1>
+<div class="note"><b>Today's question:</b> <span id="prompt"></span></div>
 <form method="POST" action="/journal">
-<textarea name="entry" placeholder="Write how you feel today, in your own words"></textarea><br>
+<textarea id="entry" name="entry" placeholder="Write how you feel today, in your own words"></textarea><br>
+<p class="small">Tap a word to start:</p>
+<button type="button" onclick="addWord('Today I feel calm because ')">Calm</button>
+<button type="button" onclick="addWord('Today I feel sad because ')">Sad</button>
+<button type="button" onclick="addWord('Today I feel anxious because ')">Anxious</button>
+<button type="button" onclick="addWord('One good thing today was ')">One good thing</button>
+<button type="button" onclick="addWord('I am thankful for ')">Thankful</button>
+<br><br>
 <button type="submit">Save diary</button>
 <button type="button" onclick="startVoice()">Speak and write</button>
 </form>
@@ -11,8 +19,16 @@
 <h2>Old diary</h2>
 {% else %}
 <h1>Meri diary</h1>
+<div class="note"><b>Aaj ka sawal:</b> <span id="prompt"></span></div>
 <form method="POST" action="/journal">
-<textarea name="entry" placeholder="Aaj man kaisa hai, apne shabdon me likho"></textarea><br>
+<textarea id="entry" name="entry" placeholder="Aaj man kaisa hai, apne shabdon me likho"></textarea><br>
+<p class="small">Shuru karne ke liye ek shabd dabao:</p>
+<button type="button" onclick="addWord('Aaj man shaant hai kyunki ')">Shaant</button>
+<button type="button" onclick="addWord('Aaj man udaas hai kyunki ')">Udaas</button>
+<button type="button" onclick="addWord('Aaj ghabrahat hai kyunki ')">Ghabrahat</button>
+<button type="button" onclick="addWord('Aaj ek achhi baat hui, ')">Ek achhi baat</button>
+<button type="button" onclick="addWord('Main shukriya ada karta hu ')">Shukriya</button>
+<br><br>
 <button type="submit">Diary save karo</button>
 <button type="button" onclick="startVoice()">Bol kar likho</button>
 </form>
@@ -23,12 +39,17 @@
 <div class="panel"><span class="small">{{ row[2] }}</span><br>{{ row[1] }} <b>({{ row[3] }})</b></div>
 {% endfor %}
 <script>
+var promptsEn=["What made you smile today?","What is one small win today?","Who helped you recently?","What is worrying you most, in one line?","What would make tomorrow easier?","What did you learn today?","What are you thankful for today?"];
+var promptsHi=["Aaj kis baat par muskuraye?","Aaj ki ek chhoti jeet kya hai?","Haal me kisne madad ki?","Sabse zyada fikr kya hai, ek line me?","Kal aasan kaise hoga?","Aaj kya seekha?","Aaj kis baat ka shukriya?"];
+var list = "{{ session.get('lang') }}" == "en" ? promptsEn : promptsHi;
+document.getElementById("prompt").textContent = list[new Date().getDay()];
+function addWord(t){ var b=document.getElementById("entry"); b.value=t+b.value; b.focus(); }
 function startVoice(){
  var R=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!R){ alert("Chrome chahiye / Chrome needed"); return; }
  var rec=new R();
  rec.lang="{{ 'en-IN' if session.get('lang') == 'en' else 'hi-IN' }}";
- rec.onresult=e=>{ document.querySelector("textarea[name='entry']").value=e.results[0][0].transcript; };
+ rec.onresult=e=>{ document.getElementById("entry").value=e.results[0][0].transcript; };
  rec.start();
 }
 </script>
