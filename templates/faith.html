@@ -1,28 +1,34 @@
 {% extends "base.html" %}
 {% block content %}
 {% if session.get("lang") == "en" %}
-<h1>Peace Through Faith</h1>
-{% else %}
-<h1>Aastha se sukoon</h1>
-{% endif %}
-<h1>Aastha se sukoon</h1>
-<p>Ye hissa sirf tumhari marzi se chalega. Pehle apna dharm chuno.</p>
+<h1>Faith and Calm</h1>
+<p>Only if you wish. Choose your religion, tell how you feel, and Sahaara will share a well-known line from your holy book with its source. Sahaara never preaches and never explains illness in religious terms.</p>
 <form method="POST" action="/faith">
-<p>Tumhara dharm:<br>
+<label>Your religion</label>
 <select name="religion">
-<option value="Islam">Islam</option>
-<option value="Hindu">Hindu</option>
-<option value="Christian">Christian</option>
-<option value="Sikh">Sikh</option>
-<option value="Buddhist">Buddhist</option>
-<option value="Jain">Jain</option>
-</select></p>
-<p>Aaj man kaisa hai?<br>
-<input type="text" name="feeling" placeholder="jaise: udaas hu, exam ka dar hai"></p>
-<button type="submit">Sukoon wali line do</button>
+<option>Islam</option><option>Hinduism</option><option>Christianity</option>
+<option>Sikhism</option><option>Buddhism</option><option>Jainism</option>
+</select>
+<label>How do you feel?</label>
+<input type="text" name="feeling" placeholder="Example: anxious about exams">
+<button type="submit">Share a line</button>
 </form>
-{% if reply %}
-<p>{{ reply }}</p>
+{% else %}
+<h1>Aastha aur shaanti</h1>
+<p>Sirf tum chaho to. Apna dharm chuno, batao man kaisa hai, Sahaara tumhari pavitra kitab ki ek jaani line hawale ke saath dega. Sahaara updesh nahi deta aur bimari ko dharm se nahi jodta.</p>
+<form method="POST" action="/faith">
+<label>Tumhara dharm</label>
+<select name="religion">
+<option>Islam</option><option>Hinduism</option><option>Christianity</option>
+<option>Sikhism</option><option>Buddhism</option><option>Jainism</option>
+</select>
+<label>Man kaisa hai?</label>
+<input type="text" name="feeling" placeholder="Jaise: exam ki ghabrahat hai">
+<button type="submit">Ek line do</button>
+</form>
 {% endif %}
-<p>Man bahut bhari ho to Tele-MANAS 14416, khatra lage to 112.</p>
+{% if reply %}
+<div class="panel">{{ reply }}</div>
+{% endif %}
+<p class="small">{% if session.get("lang") == "en" %}Faith steadies the emotion; the CBT work changes the thought.{% else %}Aastha man ko shaant karti hai; khayal ka kaam CBT karta hai.{% endif %}</p>
 {% endblock %}

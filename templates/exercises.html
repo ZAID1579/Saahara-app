@@ -1,14 +1,48 @@
 {% extends "base.html" %}
 {% block content %}
 {% if session.get("lang") == "en" %}
-<h1>Small Exercises</h1>
-<p><b>Worry time:</b> fix 15 minutes daily for worries, rest of the day postpone them.</p>
-<p><b>One small step:</b> break a big task into a 5-minute step.</p>
-<p><b>Kind words:</b> talk to yourself like a good friend.</p>
+<h1>Exercises</h1>
+<p>Small exercises for mind and body. Pick one, do it slowly.</p>
+<div class="cards">
+  <div class="card"><h3>Box breathing</h3><p>Breathe in 4 counts, hold 4, out 4, hold 4. Repeat 5 rounds. Good before exams.</p><a href="/grounding">Grounding page</a></div>
+  <div class="card"><h3>Thought record</h3><p>Write the heavy thought, evidence for and against, then a balanced thought.</p><a href="/cbt">Thought record</a></div>
+  <div class="card"><h3>5-4-3-2-1 senses</h3><p>Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. Brings mind to present.</p></div>
+  <div class="card"><h3>Muscle relax</h3><p>Tighten shoulders 5 seconds, release. Then hands, then legs. Feel the difference.</p></div>
+  <div class="card"><h3>10-minute walk</h3><p>Walk outside, no phone. Sunlight and movement lift mood and sleep.</p></div>
+  <div class="card"><h3>Neck and back stretch</h3><p>Slowly turn neck left-right 5 times, roll shoulders, stand and stretch arms up. Stop if pain.</p></div>
+</div>
+<h2>Emergency: what to do first</h2>
+<div class="alert"><p><b>Chest pain, trouble breathing, fainting, heavy bleeding, or harmful thoughts: call 112 now.</b> Do not do exercises instead of calling.</p></div>
+<div class="cards">
+  <div class="card"><h3>Panic attack</h3><p>Sit down. Breathe in 4, out 6, slowly. Name 5 things you see. It passes in minutes. If chest pain, call 112.</p></div>
+  <div class="card"><h3>Person fainted</h3><p>Lay them flat, raise legs a little, loosen tight clothes. If not breathing, call 112 and start CPR if trained.</p></div>
+  <div class="card"><h3>Heavy bleeding</h3><p>Press clean cloth hard on wound, keep pressing, raise that part. Call 112.</p></div>
+  <div class="card"><h3>Choking</h3><p>Ask them to cough hard. If they cannot breathe or speak, call 112 and give back blows if trained.</p></div>
+  <div class="card"><h3>Burn</h3><p>Cool under running water 20 minutes. No ice, no paste. Cover loosely, see doctor if big.</p></div>
+  <div class="card"><h3>Mind in crisis</h3><p>Stay with a trusted person, remove harmful things, call Tele-MANAS 14416, or 112 in danger.</p><a href="/safety">Safety page</a></div>
+</div>
+<p class="small">Sahaara gives general first steps, not medical treatment. In doubt, call 112.</p>
 {% else %}
-<h1>Chhoti kasrat</h1>
-<p><b>Fikr ka samay:</b> roz 15 minute fikr ke liye tay karo, baaki samay taal do.</p>
-<p><b>Ek chhota kadam:</b> bade kaam ko 5 minute ke kadam me todo.</p>
-<p><b>Naram shabd:</b> khud se achhe dost ki tarah baat karo.</p>
+<h1>Kasrat</h1>
+<p>Man aur shareer ke liye chhoti kasratein. Ek chuno, dheere karo.</p>
+<div class="cards">
+  <div class="card"><h3>Dabba saans</h3><p>4 gin kar saans lo, 4 roko, 4 chhodo, 4 roko. 5 baar karo. Exam se pehle achhi hai.</p><a href="/grounding">Saans page</a></div>
+  <div class="card"><h3>Khayal ki jaanch</h3><p>Bhari khayal likho, uske paksh-vipaksh ke saboot, phir santulit khayal.</p><a href="/cbt">Khayal jaanch</a></div>
+  <div class="card"><h3>5-4-3-2-1 indriyaan</h3><p>5 cheezein dekho, 4 chhoo, 3 suno, 2 soongho, 1 chakho. Man vartamaan me aata hai.</p></div>
+  <div class="card"><h3>Maanspeshi dheeli</h3><p>Kandhe 5 second kaso, chhodo. Phir haath, phir taangein. Fark mehsoos karo.</p></div>
+  <div class="card"><h3>10 minute chalna</h3><p>Bahar chalo, bina phone. Dhoop aur harkat man aur neend behtar karte hain.</p></div>
+  <div class="card"><h3>Gardan-peeth stretch</h3><p>Gardan dheere daaye-baaye 5 baar, kandhe ghumao, khade hokar haath upar. Dard ho to ruk jao.</p></div>
+</div>
+<h2>Emergency: pehle kya karein</h2>
+<div class="alert"><p><b>Seene ka dard, saans ki takleef, behoshi, zyada khoon, ya nuksan ke khayal: abhi 112 call karo.</b> Call ki jagah kasrat mat karo.</p></div>
+<div class="cards">
+  <div class="card"><h3>Ghabrahat ka daura</h3><p>Baith jao. 4 gin kar saans lo, 6 gin kar chhodo, dheere. 5 cheezein dekho. Kuch minute me guzar jata hai. Seene ka dard ho to 112.</p></div>
+  <div class="card"><h3>Insaan behosh</h3><p>Seedha litao, taangein thoda uthao, tang kapde dheele karo. Saans na ho to 112, CPR aata ho to shuru karo.</p></div>
+  <div class="card"><h3>Zyada khoon</h3><p>Saaf kapda ghaav par zor se dabao, dabaye rakho, wo hissa uthao. 112 call karo.</p></div>
+  <div class="card"><h3>Gale me atakna</h3><p>Zor se khaansne ko kaho. Saans ya bol na sake to 112, peeth par thapki agar seekha ho.</p></div>
+  <div class="card"><h3>Jalna</h3><p>Behte paani ke neeche 20 minute thanda karo. Barf ya lep nahi. Dheela dhako, bada ho to doctor.</p></div>
+  <div class="card"><h3>Man ka sankat</h3><p>Bharose wale insaan ke paas raho, nuksan wali cheezein hatao, Tele-MANAS 14416, khatra ho to 112.</p><a href="/safety">Suraksha page</a></div>
+</div>
+<p class="small">Sahaara aam pehle kadam deta hai, ilaaj nahi. Shak ho to 112.</p>
 {% endif %}
 {% endblock %}
