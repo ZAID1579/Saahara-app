@@ -1,24 +1,29 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="hero">
 {% if session.get("lang") == "en" %}
-<h1>Welcome to Sahaara</h1>
-<p>Your AI Mental Wellness Companion</p>
-<p>A safe place to talk, write and feel calmer.</p>
+  <h1>Welcome to Sahaara</h1>
+  <p>A calm place for Indian students to talk, write, check their mood and take one small step at a time.</p>
+  <a class="btn" href="/chat">Talk to Sahaara</a>
+  <a class="btn btn-light" href="/checkin">Today's check-in</a>
 {% else %}
-<h1>Sahaara me swagat hai</h1>
-<p>Tumhara AI man ka saathi</p>
-<p>Baat karne, likhne aur man shaant karne ki surakshit jagah.</p>
-{% endif %}
-<div class="cards">
-{% if session.get("lang") == "en" %}
-<div class="card"><h3>Talk Anytime</h3><p>Crisis-first chat that never stays silent.</p></div>
-<div class="card"><h3>Diary Emotions</h3><p>Write freely, Sahaara understands your mood.</p></div>
-<div class="card"><h3>Screening</h3><p>PHQ-9, GAD-7 and WHO-5 checks, not diagnosis.</p></div>
-{% else %}
-<div class="card"><h3>Kabhi bhi baat</h3><p>Crisis pehle, phir jawab — app kabhi chup nahi rehta.</p></div>
-<div class="card"><h3>Diary ka man</h3><p>Khul kar likho, Sahaara tumhara mood samjhega.</p></div>
-<div class="card"><h3>Jaanch</h3><p>PHQ-9, GAD-7 aur WHO-5 jaanch, bimari ka faisla nahi.</p></div>
+  <h1>Sahaara me swagat hai</h1>
+  <p>Indian students ke liye ek shaant jagah — baat karo, diary likho, apna haal jaancho.</p>
+  <a class="btn" href="/chat">Sahaara se baat karo</a>
+  <a class="btn btn-light" href="/checkin">Aaj ka haal batao</a>
 {% endif %}
 </div>
-<p class="footer">Sahaara — AI Mental Wellness Companion for Indian Students</p>
+<div class="cards">
+{% if session.get("lang") == "en" %}
+  <div class="card"><h3>Talk, by text or voice</h3><p>Crisis help comes first, then a reply.</p><a href="/voice">Voice Talk</a></div>
+  <div class="card"><h3>Diary and emotions</h3><p>Write freely in your own words.</p><a href="/journal">Open diary</a></div>
+  <div class="card"><h3>Screening and support</h3><p>PHQ-9, GAD-7, WHO-5 — never a diagnosis.</p><a href="/screening">Start screening</a></div>
+  <div class="card"><h3>Your own graphs</h3><p>Yours only, never a rank.</p><a href="/graphs">See my graphs</a></div>
+{% else %}
+  <div class="card"><h3>Baat karo, likh kar ya bol kar</h3><p>Sankat me madad pehle, phir jawab.</p><a href="/voice">Awaaz se baat</a></div>
+  <div class="card"><h3>Diary aur man</h3><p>Apne shabdon me khul kar likho.</p><a href="/journal">Diary kholo</a></div>
+  <div class="card"><h3>Jaanch aur madad</h3><p>PHQ-9, GAD-7, WHO-5 — bimari ka faisla kabhi nahi.</p><a href="/screening">Jaanch shuru karo</a></div>
+  <div class="card"><h3>Tumhare apne graph</h3><p>Sirf tumhare, koi rank nahi.</p><a href="/graphs">Mere graph dekho</a></div>
+{% endif %}
+</div>
 {% endblock %}

@@ -21,18 +21,27 @@ from emotion import find_emotion
 app = Flask(__name__)
 app.secret_key = "sahaara-secret"
 init_db()
+
+
 @app.route("/learn")
 def learn():
     return render_template("learn.html")
+
+
 @app.route("/")
 def home():
     return redirect("/choose-language")
+
+
 @app.route("/exercises")
 def exercises():
     return render_template("exercises.html")
+
+
 @app.route("/family")
 def family():
     return render_template("family.html", signal="")
+
 
 @app.route("/family/<choice>")
 def family_choice(choice):
@@ -41,6 +50,8 @@ def family_choice(choice):
     else:
         signal = "Ishara save ho gaya: Aaj theek hu." if choice == "ok" else "Ishara save ho gaya: Baat karni hai."
     return render_template("family.html", signal=signal)
+
+
 @app.route("/choose-language")
 def choose_language():
     return render_template("choose_language.html")
@@ -67,14 +78,14 @@ def checkin():
     if request.method == "POST":
         name = request.form.get("name", "")
         mood = request.form.get("mood", "")
-        save_checkin(name, mood)
+        save_checkin(name, mood, session.get("user_id", 0))
         return render_template("checkin.html", name=name, mood=mood)
     return render_template("checkin.html")
 
 
 @app.route("/history")
 def history():
-    rows = get_checkins()
+    rows = get_checkins(session.get("user_id", 0))
     return render_template("history.html", rows=rows)
 
 
@@ -82,10 +93,10 @@ def history():
 def chat():
     if request.method == "POST":
         message = request.form.get("message", "")
-        save_message("you", message)
+        save_message("you", message, session.get("user_id", 0))
         reply = get_reply(message)
-        save_message("sahaara", reply)
-    rows = get_messages()
+        save_message("sahaara", reply, session.get("user_id", 0))
+    rows = get_messages(session.get("user_id", 0))
     return render_template("chat.html", rows=rows)
 
 
@@ -108,16 +119,16 @@ def journal():
     if request.method == "POST":
         entry = request.form.get("entry", "")
         if entry:
-            save_journal(entry, find_emotion(entry))
+            save_journal(entry, find_emotion(entry), session.get("user_id", 0))
             label = find_emotion(entry)
-    rows = get_journal()
+    rows = get_journal(session.get("user_id", 0))
     return render_template("journal.html", rows=rows, label=label)
 
 
 @app.route("/dashboard")
 def dashboard():
     counts = {}
-    for row in get_checkins():
+    for row in get_checkins(session.get("user_id", 0)):
         mood = row[2]
         counts[mood] = counts.get(mood, 0) + 1
     return render_template("dashboard.html", counts=counts)
@@ -125,7 +136,7 @@ def dashboard():
 
 @app.route("/plan")
 def plan():
-    rows = get_checkins()
+    rows = get_checkins(session.get("user_id", 0))
     mood = rows[0][2] if rows else "Calm"
     if session.get("lang") == "en":
         plans = {
@@ -196,13 +207,13 @@ def screening():
 
 @app.route("/report")
 def report():
-    journal_rows = get_journal()
+    journal_rows = get_journal(session.get("user_id", 0))
     counts = {}
     for row in journal_rows:
         emotion = row[3] if len(row) > 3 and row[3] else "samajh nahi aaya"
         counts[emotion] = counts.get(emotion, 0) + 1
     top_emotion = max(counts, key=counts.get) if counts else "abhi diary khaali hai"
-    return render_template("report.html", top_emotion=top_emotion, total_journal=len(journal_rows), total_checkin=len(get_checkins()))
+    return render_template("report.html", top_emotion=top_emotion, total_journal=len(journal_rows), total_checkin=len(get_checkins(session.get("user_id", 0))))
 
 
 @app.route("/culture")
@@ -218,18 +229,26 @@ def faith():
         feeling = request.form.get("feeling", "")
         reply = faith_reply(religion, feeling)
     return render_template("faith.html", reply=reply)
+
+
 @app.route("/safety")
 def safety():
     return render_template("safety.html")
+
+
 @app.route("/clear-chat")
 def clear_chat():
-    clear_messages()
+    clear_messages(session.get("user_id", 0))
     return redirect("/chat")
+
+
 @app.route("/sleep", methods=["GET", "POST"])
 def sleep():
     if request.method == "POST":
-        save_sleep(request.form.get("hours", "0"))
-    return render_template("sleep.html", rows=get_sleep())
+        save_sleep(request.form.get("hours", "0"), session.get("user_id", 0))
+    return render_template("sleep.html", rows=get_sleep(session.get("user_id", 0)))
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -248,6 +267,13 @@ def login():
             return redirect("/welcome")
         return render_template("login.html", message="Naam ya password galat / Wrong name or password")
     return render_template("login.html", message="")
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/")
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

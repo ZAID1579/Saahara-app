@@ -1,79 +1,67 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Sahaara</title>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahaara</title>
 <style>
-body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; background-color: grey; }
-h1 { color: yellow; }
-a { color: blue; font-weight: bold; margin: 10px; }
-input, select, button { padding: 8px; margin: 6px; font-size: 14px; }
-nav a { display: inline-block; margin: 4px 6px; }
-textarea, input, select, button { max-width: 100%; font-size: 16px; }
-textarea { width: 100%; box-sizing: border-box; }
-nav { background: white; padding: 14px; border-radius: 16px; max-width: 1000px; margin: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
-nav a { color: #1d4ed8; text-decoration: none; font-size: 15px; }
-nav a:hover { text-decoration: underline; }
-.cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 1000px; margin: 20px auto; }
-.card { background: white; width: 280px; padding: 22px; border-radius: 18px; box-shadow: 0 6px 18px rgba(0,0,0,0.10); }
-.card h3 { color: #1d4ed8; margin-top: 0; }
-.footer { color: #6b7280; font-size: 14px; margin: 30px; }
-.hero { border: 6px solid transparent; background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #2563eb, #f59e0b, #10b981) border-box; }
-.card { border: 6px solid transparent; background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #60a5fa, #fbbf24) border-box; }
-nav { border: 6px solid transparent; background: linear-gradient(white, white) padding-box, linear-gradient(90deg, #2563eb, #10b981, #f59e0b) border-box; }
-.main-btn { box-shadow: 0 6px 16px rgba(37,99,235,0.35); }
-nav a { position: relative; padding-bottom: 4px; transition: color 0.3s; }
-nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 3px; background: linear-gradient(90deg, #2563eb, #f59e0b); border-radius: 3px; transition: width 0.3s; }
-nav a:hover { color: #f59e0b; text-decoration: none; }
-nav a:hover::after { width: 100%; }
-body { background: radial-gradient(circle at 10% 20%, rgba(37,99,235,0.35), transparent 25%), radial-gradient(circle at 90% 30%, rgba(245,158,11,0.35), transparent 25%), radial-gradient(circle at 15% 85%, rgba(16,185,129,0.30), transparent 25%), radial-gradient(circle at 85% 90%, rgba(236,72,153,0.25), transparent 25%), linear-gradient(135deg, #dbeafe, #fef3c7); background-attachment: fixed; }
-nav, .hero, .cards { max-width: 1250px; }
-@media (max-width: 700px) {
-  body { padding: 10px; }
-  nav { max-width: 100%; padding: 10px; }
-  nav a { font-size: 14px; margin: 3px 4px; }
-  .hero { max-width: 100%; margin: 18px auto; padding: 28px 16px; }
-  .big { font-size: 42px; }
-  .tag { font-size: 18px; }
-  .cards { flex-direction: column; align-items: center; }
-  .card { width: 92%; }
-  .main-btn { width: 92%; margin: 6px auto; display: block; }
-  textarea, input, select { width: 92%; }
-}
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f7f6; color: #1f2937; line-height: 1.55; }
+  nav { position: sticky; top: 0; z-index: 10; background: #ffffff; border-bottom: 1px solid #dbe5e1; padding: 12px 18px; }
+  nav .brand { font-size: 22px; font-weight: bold; color: #0f766e; margin-right: 18px; }
+  nav a { color: #374151; text-decoration: none; font-size: 15px; margin: 4px 8px; display: inline-block; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  nav a:hover { color: #0f766e; border-bottom-color: #0f766e; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1 { color: #134e4a; font-size: 32px; margin: 8px 0 10px; }
+  h2 { color: #134e4a; font-size: 22px; margin-top: 28px; }
+  .hero { background: #ffffff; border: 1px solid #dbe5e1; border-radius: 16px; padding: 36px 30px; box-shadow: 0 4px 16px rgba(15, 118, 110, 0.08); }
+  .hero p { font-size: 18px; color: #4b5563; }
+  .cards { display: flex; flex-wrap: wrap; gap: 16px; margin: 22px 0; }
+  .card { background: #ffffff; border: 1px solid #dbe5e1; border-radius: 14px; padding: 20px; width: 300px; }
+  .card h3 { color: #0f766e; margin-top: 0; }
+  .card a { color: #0f766e; font-weight: bold; text-decoration: none; }
+  .panel { background: #ffffff; border: 1px solid #dbe5e1; border-radius: 14px; padding: 22px; margin: 18px 0; }
+  .btn, button { background: #0f766e; color: #ffffff; border: none; border-radius: 999px; padding: 11px 26px; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; margin: 6px 4px; }
+  .btn-light { background: #ffffff; color: #0f766e; border: 1px solid #0f766e; }
+  input, select, textarea { width: 100%; max-width: 560px; padding: 11px; margin: 6px 0; font-size: 16px; border: 1px solid #cbd5d1; border-radius: 10px; }
+  textarea { min-height: 120px; }
+  .msg { max-width: 75%; padding: 12px 16px; border-radius: 16px; margin: 10px 0; clear: both; }
+  .msg-you { background: #0f766e; color: #ffffff; float: right; }
+  .msg-sahaara { background: #ffffff; border: 1px solid #dbe5e1; float: left; }
+  .clear { clear: both; }
+  .alert { background: #fef2f2; border-left: 5px solid #dc2626; border-radius: 12px; padding: 16px 20px; margin: 18px 0; }
+  .note { background: #f0fdfa; border-left: 5px solid #0f766e; border-radius: 12px; padding: 16px 20px; margin: 18px 0; }
+  .small { color: #6b7280; font-size: 14px; }
+  .bar-track { background: #e5e7eb; border-radius: 999px; height: 18px; }
+  .bar-fill { background: #0f766e; height: 18px; border-radius: 999px; }
+  .footer { color: #6b7280; font-size: 14px; text-align: center; margin-top: 36px; }
+  @media (max-width: 700px) { h1 { font-size: 26px; } .card { width: 100%; } .msg { max-width: 92%; } }
 </style>
 </head>
 <body>
 <nav>
-<a href="/welcome">Home</a>
-<a href="/about">About</a>
-<a href="/checkin">Checkin</a>
-<a href="/history">History</a>
-<a href="/chat">Chat</a>
-<a href="/cbt">CBT</a>
-<a href="/grounding">Grounding</a>
-<a href="/journal">Diary</a>
-{% if session.get("lang") == "en" %}
-<a href="/dashboard">My Mood</a>
-<a href="/plan">Today's Plan</a>
-<a href="/screening">Screening</a>
-<a href="/report">Report</a>
-<a href="/culture">Our Life</a>
-<a href="/faith">Faith</a>
-<a href="/safety">Help</a>
-<a href="/sleep">Sleep</a>
-<a href="/exercises">Exercises</a>
-
-{% else %}
-<a href="/dashboard">Mera haal</a>
-<a href="/plan">Aaj ka plan</a>
-<a href="/screening">Jaanch</a>
-<a href="/report">Report</a>
-<a href="/culture">Hamari baatein</a>
-<a href="/faith">Aastha</a>
-<a href="/safety">Madad</a>
-<a href="/sleep">Neend</a>
-<a href="/exercises">Kasrat</a>
-{% endif %}
+  <span class="brand">Sahaara</span>
+  {% if session.get("user_id") %}
+    {% if session.get("lang") == "en" %}
+      <a href="/welcome">Home</a><a href="/checkin">Check-in</a><a href="/chat">Chat</a>
+      <a href="/voice">Voice Talk</a><a href="/journal">Diary</a><a href="/screening">Screening</a>
+      <a href="/support">Support Plan</a><a href="/graphs">My Graphs</a><a href="/plan">Today's Plan</a>
+      <a href="/dashboard">My Mood</a><a href="/report">Report</a><a href="/culture">Our Life</a>
+      <a href="/faith">Faith</a><a href="/sleep">Sleep</a><a href="/exercises">Exercises</a>
+      <a href="/safety">Help</a><a href="/logout">Logout</a>
+    {% else %}
+      <a href="/welcome">Ghar</a><a href="/checkin">Haal batao</a><a href="/chat">Baat karo</a>
+      <a href="/voice">Awaaz se baat</a><a href="/journal">Diary</a><a href="/screening">Jaanch</a>
+      <a href="/support">Madad ka plan</a><a href="/graphs">Mere graph</a><a href="/plan">Aaj ka plan</a>
+      <a href="/dashboard">Mera haal</a><a href="/report">Report</a><a href="/culture">Hamari baatein</a>
+      <a href="/faith">Aastha</a><a href="/sleep">Neend</a><a href="/exercises">Kasrat</a>
+      <a href="/safety">Madad</a><a href="/logout">Bahar niklo</a>
+    {% endif %}
+  {% endif %}
 </nav>
+<div class="wrap">
 {% block content %}{% endblock %}
+<p class="footer">Sahaara — Tele-MANAS 14416 · Emergency 112</p>
+</div>
 </body>
 </html>
