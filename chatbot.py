@@ -14,7 +14,14 @@ CRISIS_WORDS = [
     "hurt myself",
     "no reason to live",
     "better off dead",
-]
+    "marna chahta",
+    "marna chahti",
+    "mar jau",
+    "jaan de du",
+    "khud ko nuksaan",
+    "aatmahatya",
+    "jeena nhi",
+    ]
 
 MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
 

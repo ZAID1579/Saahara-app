@@ -1,20 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sahaara</title>
 <style>
-body { font-family: Arial; text-align: center; background: linear-gradient(135deg, #dbeafe, #fef3c7); min-height: 100vh; margin: 0; padding-top: 120px; }
-.big { color: #1d4ed8; font-size: 64px; margin: 0; }
-button { background: #2563eb; color: white; border: none; padding: 16px 40px; border-radius: 999px; font-size: 20px; cursor: pointer; margin: 12px; }
-button:hover { background: #1e40af; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1f2937;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; overflow: hidden; position: relative;
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 45%, #14b8a6 100%);
+  }
+  .circle { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.12); }
+  .c1 { width: 420px; height: 420px; top: -160px; left: -120px; }
+  .c2 { width: 300px; height: 300px; bottom: -120px; right: -80px; }
+  .c3 { width: 140px; height: 140px; top: 18%; right: 12%; background: rgba(255,255,255,0.08); }
+  .box {
+    position: relative; width: 100%; max-width: 560px; text-align: center;
+    background: rgba(255,255,255,0.97); border-radius: 28px;
+    padding: 56px 42px 42px; box-shadow: 0 28px 70px rgba(0,0,0,0.28);
+  }
+  .mark {
+    width: 76px; height: 76px; margin: 0 auto 20px; border-radius: 24px;
+    background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff;
+    font-size: 38px; font-weight: bold; display: flex;
+    align-items: center; justify-content: center;
+    box-shadow: 0 14px 30px rgba(15,118,110,0.35);
+  }
+  h1 { color: #134e4a; font-size: 56px; margin: 0 0 10px; letter-spacing: -1.5px; }
+  .tag { color: #4b5563; font-size: 18px; margin: 4px 0; }
+  .line { width: 64px; height: 4px; border-radius: 999px; background: #14b8a6; margin: 26px auto 6px; }
+  .choose { color: #6b7280; font-size: 15px; margin: 18px 0 8px; }
+  a.btn {
+    display: inline-block; min-width: 176px; background: #0f766e; color: #fff;
+    text-decoration: none; border-radius: 999px; padding: 16px 36px;
+    font-size: 19px; font-weight: bold; margin: 10px 7px;
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  a.btn:hover { background: #115e59; transform: translateY(-3px); box-shadow: 0 14px 28px rgba(15,118,110,.32); }
+  a.btn-light { background: #fff; color: #0f766e; border: 2px solid #0f766e; }
+  a.btn-light:hover { background: #f0fdfa; }
+  .features { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+  .features span {
+    background: #f0fdfa; color: #115e59; border: 1px solid #99f6e4;
+    border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: bold;
+  }
+  .foot { color: #9ca3af; font-size: 13px; margin-top: 28px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 42px; }
+    a.btn { display: block; width: 100%; margin: 10px 0; }
+    .box { padding: 42px 26px 34px; }
+  }
 </style>
 </head>
 <body>
-<h1 class="big">Sahaara</h1>
-<p>Choose your language / Apni bhasha chuno</p>
-<a href="/language/en"><button>English</button></a>
-<a href="/language/hi"><button>Hinglish</button></a>
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+<div class="box">
+  <div class="mark">S</div>
+  <h1>Sahaara</h1>
+  <p class="tag">A calm companion for Indian students</p>
+  <p class="tag">Indian students ke liye ek shaant saathi</p>
+  <div class="line"></div>
+  <p class="choose">Choose your language / Apni bhasha chuno</p>
+  <a class="btn" href="/language/en">English</a>
+  <a class="btn btn-light" href="/language/hi">Hinglish</a>
+  <div class="features">
+    <span>Talk</span><span>Diary</span><span>Screening</span><span>Voice</span><span>Graphs</span>
+  </div>
+  <p class="foot">Tele-MANAS 14416 · Emergency 112</p>
+</div>
 </body>
 </html>

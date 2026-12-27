@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Your Support Plan</h1>
+<p>This is screening, not a diagnosis. Sahaara is a first responder that extends the counsellor's reach, it does not replace a counsellor.</p>
+{% else %}
+<h1>Tumhara madad ka plan</h1>
+<p>Ye jaanch hai, bimari ka faisla nahi. Sahaara pehla saathi hai jo counsellor ki pahunch badhata hai, counsellor ki jagah nahi leta.</p>
+{% endif %}
+<div class="panel">
+<p><b>PHQ-9:</b> {{ phq9 }}/27 — {{ band }}</p>
+<p><b>GAD-7:</b> {{ gad7 }}/21</p>
+<p><b>WHO-5:</b> {{ who5 }}/25</p>
+<p class="small">{{ created_at }}</p>
+</div>
+{% if urgent %}
+<div class="alert">
+{% if session.get("lang") == "en" %}
+<h2>Please talk to a person today</h2>
+<p>Tell a trusted person and talk to your college counsellor or a doctor. Call Tele-MANAS <b>14416</b> any time, free. If you may act on harmful thoughts, call <b>112</b> or go to the nearest hospital now.</p>
+{% else %}
+<h2>Aaj hi kisi insaan se baat karo</h2>
+<p>Bharose wale insaan ko batao aur college counsellor ya doctor se baat karo. Tele-MANAS <b>14416</b> par kabhi bhi muft baat karo. Khatra lage to abhi <b>112</b> ya paas ke hospital jao.</p>
+{% endif %}
+</div>
+{% endif %}
+<h2>{% if session.get("lang") == "en" %}Two-week gentle plan{% else %}Do hafte ka naram plan{% endif %}</h2>
+<div class="panel"><ol>{% for step in steps %}<li>{{ step }}</li>{% endfor %}</ol></div>
+<h2>{% if session.get("lang") == "en" %}Book references{% else %}Kitabon ke hawale{% endif %}</h2>
+<div class="panel">
+<p><b>Mind Over Mood</b> — {% if session.get("lang") == "en" %}Chapter 6-9 thought record, Chapter 13 low mood and small activities.{% else %}Chapter 6-9 thought record, Chapter 13 udaasi aur chhoti activity.{% endif %}</p>
+<p><b>Feeling Good</b> — {% if session.get("lang") == "en" %}Chapter 4 thoughts and mood, Chapter 6 small activity schedule.{% else %}Chapter 4 khayal aur man, Chapter 6 chhoti activity list.{% endif %}</p>
+<p><b>WHO Doing What Matters in Times of Stress</b> — {% if session.get("lang") == "en" %}Part 1-3, free from WHO.{% else %}Part 1-3, WHO se muft.{% endif %}</p>
+<p class="small">{% if session.get("lang") == "en" %}Sahaara does not copy these books, it only points you to them.{% else %}Sahaara kitabon ki nakal nahi karta, sirf hawala deta hai.{% endif %}</p>
+</div>
+{% endblock %}

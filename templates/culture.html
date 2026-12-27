@@ -1,19 +1,26 @@
-{%extends "base.html"%}
-{% block content%}
+{% extends "base.html" %}
+{% block content %}
 {% if session.get("lang") == "en" %}
-<h1>Our Life, Our Questions</h1>
+<h1>Our Life</h1>
+<p>Sahaara understands Indian student life — family hopes, exam pressure, hostel loneliness, money worries and faith. Pick one small step today.</p>
+<div class="cards">
+  <div class="card"><h3>Family hopes</h3><p>Parents dream big for you. Their hope is love, not only pressure. Tell them one honest line about your studies this week.</p><a href="/journal">Write in diary</a></div>
+  <div class="card"><h3>Exam pressure</h3><p>One exam is not your whole life. Study in 25-minute rounds, then rest 5 minutes. Small rounds beat panic.</p><a href="/plan">Today's plan</a></div>
+  <div class="card"><h3>Hostel and loneliness</h3><p>Missing home is normal. Call home, eat with one friend, and keep one fixed sleep time.</p><a href="/voice">Voice Talk</a></div>
+  <div class="card"><h3>Money worries</h3><p>Write your weekly spending in the diary. Seeing it clearly reduces fear.</p><a href="/journal">Write in diary</a></div>
+  <div class="card"><h3>Faith and calm</h3><p>Only if you wish, a familiar line from your faith can steady your breathing. Sahaara never preaches.</p><a href="/faith">Faith page</a></div>
+  <div class="card"><h3>Today's small challenge</h3><p>Message one person you trust: "How are you?" Connection is medicine for loneliness.</p><a href="/chat">Talk to Sahaara</a></div>
+</div>
 {% else %}
-<h1>Hamari zindagi, hamare sawaal</h1>
+<h1>Hamari baatein</h1>
+<p>Sahaara Indian student ki zindagi samajhta hai — parivar ki ummeed, exam ka dabav, hostel ka akelapan, paise ki fikr aur aastha. Aaj ek chhota kadam chuno.</p>
+<div class="cards">
+  <div class="card"><h3>Parivar ki ummeed</h3><p>Maa-baap tumhare liye bade sapne dekhte hain. Unki ummeed pyaar hai, sirf dabav nahi. Is hafte padhai ki ek sachhi baat unse kaho.</p><a href="/journal">Diary me likho</a></div>
+  <div class="card"><h3>Exam ka dabav</h3><p>Ek exam poori zindagi nahi hai. 25 minute padho, 5 minute aaram. Chhote round ghabrahat se behtar hain.</p><a href="/plan">Aaj ka plan</a></div>
+  <div class="card"><h3>Hostel aur akelapan</h3><p>Ghar yaad aana aam baat hai. Ghar call karo, ek dost ke saath khao, sone ka tay samay rakho.</p><a href="/voice">Awaaz se baat</a></div>
+  <div class="card"><h3>Paise ki fikr</h3><p>Hafte ka kharcha diary me likho. Saaf dikhne se dar kam hota hai.</p><a href="/journal">Diary me likho</a></div>
+  <div class="card"><h3>Aastha aur shaanti</h3><p>Sirf tum chaho to, apni aastha ki ek jaani line saans ko shaant kar sakti hai. Sahaara updesh nahi deta.</p><a href="/faith">Aastha page</a></div>
+  <div class="card"><h3>Aaj ka chhota challenge</h3><p>Ek bharose wale insaan ko message karo: "Kaise ho?" Judna akelapan ki dawa hai.</p><a href="/chat">Sahaara se baat karo</a></div>
+</div>
 {% endif %}
-<h1>Hamari zindagi,hamare sawaal</h1>
-<h2> 1.Ghar ki ummeed</h2>
-<p>Ammi-Abbu ki ummeed burden bhi hai aur backsupportive power bhi.Apni baat mohobbat se rkhna seekho nafrat se nhi</h1>
-<h2>2.Exam ka pressure</h2>
-<p>Ek exam aapki puri zindagi nhi hai,Chotta plan bnaye roz thoda thoda krein</p>
-<h2>3.Log kya kahenge</h2>
-<p>logo ki baat suniye pr faisla apne kisi trusted elder person se krwayiye</p>
-<h2>4.Akela mehsoos hona</h2>
-<p>Hostel ya nyi jagah pr akelapan aam hai.Ek dost,ek routine,ek choto khushi roz rkho</p>
-<h2>5.Madad maangna</h2>
-<p>Madad maangna koi kamzori nhi hai kisi concellor ,teacher ya kisi trusted person se baat kijiye</p>
 {% endblock %}

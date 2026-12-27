@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, session, redirect
+from flask import Flask, render_template, request, session, redirect, jsonify
+from datetime import date, timedelta
 
 from database import (
     init_db,
@@ -13,6 +14,12 @@ from database import (
     get_sleep,
     create_user,
     check_user,
+    save_screening,
+    latest_screening,
+    get_screening_results,
+    set_stats_opt_in,
+    get_stats_opt_in,
+    group_average_phq9,
 )
 
 from chatbot import get_reply, faith_reply
@@ -21,6 +28,19 @@ from emotion import find_emotion
 app = Flask(__name__)
 app.secret_key = "sahaara-secret"
 init_db()
+
+OPEN_PAGES = {"home", "choose_language", "language", "login", "static"}
+
+
+@app.before_request
+def login_guard():
+    if request.endpoint is None or request.endpoint in OPEN_PAGES:
+        return None
+    if not session.get("user_id"):
+        if not session.get("lang"):
+            return redirect("/choose-language")
+        return redirect("/login")
+    return None
 
 
 @app.route("/learn")
@@ -178,6 +198,9 @@ def screening():
             gad_score = gad_score + int(request.form.get("g" + str(i), "0"))
         for i in range(1, 6):
             who_score = who_score + int(request.form.get("w" + str(i), "0"))
+        item9 = int(request.form.get("q9", "0"))
+        save_screening(session.get("user_id", 0), score, gad_score, who_score, item9)
+        return redirect("/support")
         if session.get("lang") == "en":
             if score < 5:
                 band = "very mild"
@@ -273,6 +296,67 @@ def login():
 def logout():
     session.clear()
     return redirect("/")
+
+
+
+@app.route("/voice")
+def voice():
+    return render_template("voice.html")
+
+
+@app.route("/voice-reply", methods=["POST"])
+def voice_reply():
+    message = request.form.get("message", "").strip()
+    if not message:
+        return jsonify(reply="Kuch bolo ya likho. / Please say or type something.")
+    user_id = session.get("user_id", 0)
+    save_message("you", message, user_id)
+    reply = get_reply(message)
+    save_message("sahaara", reply, user_id)
+    return jsonify(reply=reply)
+
+
+@app.route("/support")
+def support():
+    row = latest_screening(session.get("user_id", 0))
+    if row is None:
+        return redirect("/screening")
+    score = row[2]
+    if score < 5:
+        band = "bahut halka / very mild"
+        steps = ["Roz check-in aur diary ek line", "Tay samay par sona", "Roz ek khushi wali activity", "2 hafte baad phir jaanch"]
+    elif score < 10:
+        band = "halka / mild"
+        steps = ["Hafte me 3 thought record", "Roz chhoti khushi + kaam wali activity", "Neend ka tay samay, subah dhoop", "Bharose wale insaan se baat", "2 hafte baad phir jaanch"]
+    elif score < 15:
+        band = "beech ka / moderate"
+        steps = ["Bharose wale insaan ko batao, college counsellor se milne ka socho", "Roz thought record", "Roz do chhoti tay activity", "Neend routine", "Score kam na ho to counsellor/doctor se milo"]
+    else:
+        band = "zyada / high"
+        steps = ["Aaj hi bharose wale insaan aur counsellor/doctor se baat, Tele-MANAS 14416", "Din chhota rakho: ek thought record, 10 minute activity, diary ek line", "Tay neend, samay par khana", "Roz ek insaan ke sampark me raho"]
+    urgent = score >= 15 or row[5] > 0
+    return render_template("support.html", phq9=row[2], gad7=row[3], who5=row[4], band=band, steps=steps, urgent=urgent, created_at=row[6])
+
+
+@app.route("/graphs", methods=["GET", "POST"])
+def graphs():
+    user_id = session.get("user_id", 0)
+    if request.method == "POST":
+        set_stats_opt_in(user_id, 1 if request.form.get("opt_in") else 0)
+        return redirect("/graphs")
+    mood_value = {"Sad": 1, "Anxious": 2, "Calm": 3, "Happy": 4}
+    mood_rows = [{"label": r[3][:10], "mood": r[2], "width": mood_value.get(r[2], 2) * 25} for r in reversed(get_checkins(user_id)[:14])]
+    screening_rows = [{"label": r[6][:10], "phq9": r[2], "gad7": r[3], "who5": r[4], "phq_width": round(r[2] * 100 / 27)} for r in get_screening_results(user_id)]
+    counts = {}
+    for r in get_journal(user_id):
+        emotion = r[3] if len(r) > 3 and r[3] else "samajh nahi aaya"
+        counts[emotion] = counts.get(emotion, 0) + 1
+    biggest = max(counts.values()) if counts else 1
+    emotion_rows = [{"emotion": k, "count": v, "width": round(v * 100 / biggest)} for k, v in counts.items()]
+    average, group_count = group_average_phq9()
+    if not get_stats_opt_in(user_id) or group_count < 3 or average is None:
+        average = None
+    return render_template("graphs.html", mood_rows=mood_rows, screening_rows=screening_rows, emotion_rows=emotion_rows, opt_in=get_stats_opt_in(user_id), group_average=round(average, 1) if average is not None else None, group_count=group_count)
 
 
 if __name__ == "__main__":

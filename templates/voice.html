@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>Voice Talk</h1>
+<p>Press the button, speak, and Sahaara will listen and reply aloud. Chrome and microphone permission needed. This is not a phone call.</p>
+<p class="small">If you feel unsafe, call Tele-MANAS 14416, or 112 in danger.</p>
+<div class="panel">
+<button onclick="startTalk()">Start speaking</button>
+<button onclick="speechSynthesis.cancel()">Stop voice</button>
+<p><b>You said:</b> <span id="youText"></span></p>
+<p><b>Sahaara:</b> <span id="replyText"></span></p>
+</div>
+<div class="panel">
+<p>Microphone not working? Type here:</p>
+<input id="typedText" placeholder="Type here">
+<button onclick="sendText(document.getElementById('typedText').value)">Send</button>
+</div>
+{% else %}
+<h1>Awaaz se baat</h1>
+<p>Button dabao, bolo, Sahaara sunega aur bol kar jawab dega. Chrome aur mic ki ijazat chahiye. Ye phone call nahi hai.</p>
+<p class="small">Man bahut bhari ho to Tele-MANAS 14416, khatra lage to 112.</p>
+<div class="panel">
+<button onclick="startTalk()">Bolna shuru karo</button>
+<button onclick="speechSynthesis.cancel()">Awaaz roko</button>
+<p><b>Tumne kaha:</b> <span id="youText"></span></p>
+<p><b>Sahaara:</b> <span id="replyText"></span></p>
+</div>
+<div class="panel">
+<p>Mic nahi chal raha? Yahan likh do:</p>
+<input id="typedText" placeholder="Yahan likho">
+<button onclick="sendText(document.getElementById('typedText').value)">Bhejo</button>
+</div>
+{% endif %}
+<script>
+var voiceLang = "{{ 'en-IN' if session.get('lang') == 'en' else 'hi-IN' }}";
+function speak(t){ speechSynthesis.cancel(); var s=new SpeechSynthesisUtterance(t); s.lang=voiceLang; speechSynthesis.speak(s); }
+function sendText(text){
+ if(!text) return;
+ document.getElementById("youText").textContent=text;
+ var f=new FormData(); f.append("message",text);
+ fetch("/voice-reply",{method:"POST",body:f}).then(r=>r.json()).then(d=>{
+   document.getElementById("replyText").textContent=d.reply; speak(d.reply);
+ });
+}
+function startTalk(){
+ var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){ alert("Chrome chahiye / Chrome needed"); return; }
+ var rec=new R(); rec.lang=voiceLang;
+ rec.onresult=e=>sendText(e.results[0][0].transcript);
+ rec.start();
+}
+</script>
+{% endblock %}

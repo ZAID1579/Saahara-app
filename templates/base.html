@@ -36,6 +36,29 @@
   .bar-fill { background: #0f766e; height: 18px; border-radius: 999px; }
   .footer { color: #6b7280; font-size: 14px; text-align: center; margin-top: 36px; }
   @media (max-width: 700px) { h1 { font-size: 26px; } .card { width: 100%; } .msg { max-width: 92%; } }
+  body {
+    background:
+      radial-gradient(circle at top left, rgba(20,184,166,0.28), transparent 420px),
+      radial-gradient(circle at bottom right, rgba(15,118,110,0.22), transparent 460px),
+      linear-gradient(135deg, #ecfdf5 0%, #f4f7f6 55%, #e0f2f1 100%);
+    min-height: 100vh;
+  }
+  nav {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 18px rgba(15,118,110,0.08);
+  }
+  .hero {
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 60%, #14b8a6 100%);
+    border: none; color: #ffffff;
+    box-shadow: 0 20px 45px rgba(15,118,110,0.28);
+  }
+  .hero h1 { color: #ffffff; }
+  .hero p { color: #d1fae5; }
+  .hero .btn { background: #ffffff; color: #0f766e; }
+  .hero .btn-light { background: transparent; color: #ffffff; border: 2px solid #ffffff; }
+  .card { transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(15,118,110,0.16); }
 </style>
 </head>
 <body>

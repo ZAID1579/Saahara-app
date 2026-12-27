@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+{% if session.get("lang") == "en" %}
+<h1>My Graphs</h1>
+<p>Only your own data. No names, no ranks.</p>
+<h2>Mood trend</h2>
+{% else %}
+<h1>Mere graph</h1>
+<p>Sirf tumhara data. Koi naam nahi, koi rank nahi.</p>
+<h2>Mood ka haal</h2>
+{% endif %}
+<div class="panel">
+{% for row in mood_rows %}
+<div class="bar-label">{{ row.label }} — {{ row.mood }}</div>
+<div class="bar-track"><div class="bar-fill" style="width:{{ row.width }}%"></div></div>
+{% else %}
+<p>{% if session.get("lang") == "en" %}No check-in yet.{% else %}Abhi check-in nahi.{% endif %}</p>
+{% endfor %}
+</div>
+
+<h2>{% if session.get("lang") == "en" %}Screening scores{% else %}Jaanch ke score{% endif %}</h2>
+<div class="panel">
+{% for row in screening_rows %}
+<div class="bar-label">{{ row.label }} — PHQ-9 {{ row.phq9 }}/27, GAD-7 {{ row.gad7 }}/21, WHO-5 {{ row.who5 }}/25</div>
+<div class="bar-track"><div class="bar-fill" style="width:{{ row.phq_width }}%"></div></div>
+{% else %}
+<p>{% if session.get("lang") == "en" %}No screening saved yet.{% else %}Abhi jaanch save nahi.{% endif %}</p>
+{% endfor %}
+</div>
+
+<h2>{% if session.get("lang") == "en" %}Diary emotions{% else %}Diary ke emotion{% endif %}</h2>
+<div class="panel">
+{% for row in emotion_rows %}
+<div class="bar-label">{{ row.emotion }} — {{ row.count }}</div>
+<div class="bar-track"><div class="bar-fill" style="width:{{ row.width }}%"></div></div>
+{% else %}
+<p>{% if session.get("lang") == "en" %}Diary is empty.{% else %}Diary khaali hai.{% endif %}</p>
+{% endfor %}
+</div>
+
+<h2>{% if session.get("lang") == "en" %}Anonymous group average{% else %}Bina naam ka group average{% endif %}</h2>
+<div class="panel">
+<form method="POST" action="/graphs">
+<label><input type="checkbox" name="opt_in" value="1" style="width:auto" {% if opt_in %}checked{% endif %}>
+{% if session.get("lang") == "en" %}Include my scores in an anonymous average{% else %}Mere score bina naam ke average me shamil karo{% endif %}</label><br>
+<button type="submit">{% if session.get("lang") == "en" %}Save my choice{% else %}Meri marzi save karo{% endif %}</button>
+</form>
+{% if group_average is not none %}
+<p>{% if session.get("lang") == "en" %}Group average PHQ-9{% else %}Group average PHQ-9{% endif %}: <b>{{ group_average }}</b> ({{ group_count }})</p>
+{% else %}
+<p class="small">{% if session.get("lang") == "en" %}Shows only when at least 3 students choose in.{% else %}Tabhi dikhega jab kam se kam 3 student khud shamil hon.{% endif %}</p>
+{% endif %}
+</div>
+{% endblock %}

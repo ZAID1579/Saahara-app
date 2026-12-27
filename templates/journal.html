@@ -3,32 +3,33 @@
 {% if session.get("lang") == "en" %}
 <h1>My Diary</h1>
 <form method="POST" action="/journal">
-<textarea name="entry" placeholder="Write how you feel today"></textarea><br>
+<textarea name="entry" placeholder="Write how you feel today, in your own words"></textarea><br>
 <button type="submit">Save diary</button>
+<button type="button" onclick="startVoice()">Speak and write</button>
 </form>
-{% if label %}<p>Sahaara felt your mood is: {{ label }}</p>{% endif %}
+{% if label %}<div class="note">Sahaara felt your mood is: <b>{{ label }}</b></div>{% endif %}
 <h2>Old diary</h2>
 {% else %}
 <h1>Meri diary</h1>
 <form method="POST" action="/journal">
-<textarea name="entry" placeholder="Aaj man kaisa hai, likho"></textarea><br>
+<textarea name="entry" placeholder="Aaj man kaisa hai, apne shabdon me likho"></textarea><br>
 <button type="submit">Diary save karo</button>
+<button type="button" onclick="startVoice()">Bol kar likho</button>
 </form>
-<button type="button" onclick="startVoice()">🎤 Bol kar likho / Speak</button>
-<script>
-function startVoice() {
-  var rec = new webkitSpeechRecognition();
-  rec.lang = "hi-IN";
-  rec.onresult = function(event) {
-    document.querySelector("textarea[name='entry']").value = event.results[0][0].transcript;
-  };
-  rec.start();
-}
-</script>
-{% if label %}<p>Sahaara ko laga, tumhara man hai: {{ label }}</p>{% endif %}
+{% if label %}<div class="note">Sahaara ko laga, tumhara man hai: <b>{{ label }}</b></div>{% endif %}
 <h2>Purani diary</h2>
 {% endif %}
 {% for row in rows %}
-<p>{{ row[2] }} — {{ row[1] }} <b>({{ row[3] }})</b></p>
+<div class="panel"><span class="small">{{ row[2] }}</span><br>{{ row[1] }} <b>({{ row[3] }})</b></div>
 {% endfor %}
+<script>
+function startVoice(){
+ var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){ alert("Chrome chahiye / Chrome needed"); return; }
+ var rec=new R();
+ rec.lang="{{ 'en-IN' if session.get('lang') == 'en' else 'hi-IN' }}";
+ rec.onresult=e=>{ document.querySelector("textarea[name='entry']").value=e.results[0][0].transcript; };
+ rec.start();
+}
+</script>
 {% endblock %}
